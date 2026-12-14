@@ -1,0 +1,308 @@
+/* Update the space-container styles */
+
+.space-container {
+    min-height: 60vh;
+    background: #000;
+    color: white;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.space-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.5s ease;
+    z-index: 1;
+}
+
+.space-container:has(.planet-item:hover)::before {
+    opacity: 0.7;
+}
+
+/* Ensure content stays above background */
+.planets-slider,
+.planet-info,
+h1,
+.subtitle {
+    position: relative;
+    z-index: 2;
+}
+/* Removed the hover backgrounds as they're handled by JavaScript now */
+
+/* Rest of your CSS remains the same */
+.space-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.4) 0%,
+        rgba(0, 0, 0, 0.6) 70%,
+        rgba(0, 0, 0, 0.9) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Ensure content stays above the background */
+.planets-slider,
+.planet-info,
+h1,
+.subtitle {
+    position: relative;
+    z-index: 2;
+}
+
+/* Planet hover backgrounds */
+.planet-item[data-planet="sun"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/sun-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="mercury"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/mercury-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="venus"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/venus-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="earth"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/earth-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="mars"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/mars-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="jupiter"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/jupiter-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="saturn"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/saturn-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="uranus"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/uranus-bg.jpg');
+    opacity: 0.5;
+}
+
+.planet-item[data-planet="neptune"]:hover ~ .space-container::before {
+    background-image: url('../assets/images/backgrounds/neptune-bg.jpg');
+    opacity: 0.5;
+}
+
+h1 {
+    font-size: 4rem;
+    margin: 2rem 0 0.5rem;
+    z-index: 2;
+    position: relative;
+}
+
+.subtitle {
+    color: #888;
+    margin-bottom: 4rem;
+    z-index: 2;
+    position: relative;
+}
+
+.planets-slider {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin: 4rem 0;
+    position: relative;
+    z-index: 2;
+}
+
+.planets-wrapper {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 1rem;
+}
+
+.planet-item {
+    flex: 0 0 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.planet-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.planet-item:hover {
+    transform: scale(1.1);
+}
+
+.planet-item span {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    padding: 1rem;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.planet-info {
+    position: relative;
+    z-index: 2;
+    margin-top: 4rem;
+}
+
+.planet-stats {
+    display: flex;
+    gap: 3rem;
+    margin: 2rem 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat span {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.stat strong {
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.book-flight {
+    background: #ff3333;
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background 0.3s ease;
+}
+
+.book-flight:hover {
+    background: #ff0000;
+}
+
+/* Add these styles to your existing CSS */
+.planet-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 20px;
+    width: 80%;
+    max-width: 800px;
+    color: white;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 30px;
+    cursor: pointer;
+    color: white;
+}
+
+.planet-detail-content {
+    margin-top: 20px;
+}
+
+.planet-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.planet-description {
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.planet-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.detail-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.detail-item .label {
+    display: block;
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.detail-item .value {
+    font-size: 1.1rem;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .planet-header h2 {
+        font-size: 2rem;
+    }
+}

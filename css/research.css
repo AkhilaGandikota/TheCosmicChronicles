@@ -1,0 +1,401 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 10, 31, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: -1;
+}
+
+.research-container {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+    min-height: calc(100vh - 80px);
+    margin-top: 80px;
+}
+
+.sidebar {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-list li {
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 16px;
+}
+
+.category-list li:hover,
+.category-list li.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.main-content {
+    flex: 1;
+}
+
+.search-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: center;
+}
+
+#research-search {
+    flex: 1;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#research-search:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(74, 107, 255, 0.1);
+}
+
+#research-search::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.upload-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #4a6bff;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+.upload-btn:hover {
+    background: #3451cc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(74, 107, 255, 0.3);
+}
+
+.upload-btn i {
+    font-size: 16px;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    background: #1a1a2e;
+    margin: 15px auto;
+    padding: 15px;
+    width: 95%;
+    max-width: 800px;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.modal-content h2 {
+    font-size: 1.2em;
+    margin: 0 0 12px 0;
+}
+
+.form-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.form-group {
+    margin-bottom: 8px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group.span-2 {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8em;
+    color: #d0d0d0;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 0.8em;
+    line-height: 1.2;
+}
+
+.form-group textarea {
+    height: 45px;
+    resize: none;
+}
+
+.submit-btn {
+    background: #4a6bff;
+    color: #fff;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-size: 0.8em;
+    margin-top: 5px;
+    width: fit-content;
+    justify-self: end;
+}
+
+.close {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Paper Cards */
+.papers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.paper-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.paper-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.paper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.paper-title-section {
+    flex-grow: 1;
+    margin-right: 15px;
+}
+
+.paper-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.paper-delete-btn {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.paper-delete-btn:hover {
+    background: #ff4757;
+    color: white;
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+}
+
+.paper-delete-btn i {
+    font-size: 14px;
+}
+
+/* Delete animation */
+@keyframes paperDeleteAnimation {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+.paper-card.deleting {
+    animation: paperDeleteAnimation 0.3s ease forwards;
+}
+
+/* Confirmation Dialog */
+.confirm-dialog .modal-content {
+    max-width: 400px;
+    text-align: center;
+    background: rgba(20, 20, 30, 0.95);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.confirm-dialog h3 {
+    color: #ff4757;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+
+.confirm-dialog p {
+    color: #d0d0d0;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-secondary,
+.btn-danger {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.btn-danger {
+    background: #ff4757;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-danger:hover {
+    background: #ff6b81;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+}
+
+.paper-card h3 {
+    margin: 0 0 10px 0;
+    color: #fff;
+}
+
+.paper-card .authors {
+    color: #a0a0a0;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.paper-card .category {
+    display: inline-block;
+    padding: 4px 8px;
+    background: #4a6bff;
+    border-radius: 4px;
+    font-size: 0.8em;
+    margin-bottom: 10px;
+}
+
+.paper-card .abstract {
+    color: #d0d0d0;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.download-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

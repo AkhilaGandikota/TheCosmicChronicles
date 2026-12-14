@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum - The Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/forum.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../js/auth-check.js"></script>
+</head>
+<body onload="checkAuth()">
+    <nav class="space-nav">
+        <div class="logo">
+            <a href="home.html">
+                <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#modules">Modules</a>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search discussions...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <span id="user-name"></span>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="forum-container">
+        <div class="forum-main-heading">
+            <h1>Community Forum</h1>
+            <p>Connect with fellow space enthusiasts and share your knowledge</p>
+            <button class="create-topic-btn">Start New Discussion</button>
+        </div>
+
+        <div class="modal" id="topicModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Start New Discussion</h2>
+                <form id="topicForm">
+                    <input type="text" id="topicTitle" placeholder="Discussion Title" required>
+                    <select id="topicCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="General Discussion">General Discussion</option>
+                        <option value="Space News">Space News</option>
+                        <option value="Technical Questions">Technical Questions</option>
+                        <option value="Space Events">Space Events</option>
+                        <option value="Research">Research</option>
+                    </select>
+                    <textarea id="topicContent" placeholder="Write your discussion topic here..." required></textarea>
+                    <button type="submit" class="submit-btn">Post Discussion</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="forum-categories">
+            <div class="category-filters">
+                <button class="category-btn active" data-category="all">All Topics</button>
+                <button class="category-btn" data-category="General Discussion">General</button>
+                <button class="category-btn" data-category="Space News">News</button>
+                <button class="category-btn" data-category="Technical Questions">Technical</button>
+                <button class="category-btn" data-category="Space Events">Events</button>
+                <button class="category-btn" data-category="Research">Research</button>
+            </div>
+        </div>
+
+        <div id="replyModal" class="modal">
+            <div class="modal-content">
+                <span class="close close-reply">&times;</span>
+                <h2>Reply to Topic</h2>
+                <form id="replyForm" class="reply-form">
+                    <textarea id="replyContent" placeholder="Write your reply..." required></textarea>
+                    <input type="file" id="replyImage" accept="image/*">
+                    <button type="submit" class="post-reply-btn">Post Reply</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="forum-topics" id="forum-topics">
+            <!-- Topics will be dynamically loaded here -->
+        </div>
+    </div>
+    
+    <footer class="space-footer">
+        <p>&copy; 2023 The Cosmic Chronicles. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/forum.js"></script>
+    <script src="../server/routes/forum.js"></script>
+</body>
+</html>

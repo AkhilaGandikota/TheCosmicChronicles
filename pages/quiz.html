@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Quiz - The Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="logo">
+            <a href="home.html">
+                <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="#" id="logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="main-title">
+        <h1>Space Quiz</h1>
+        <p>Test your knowledge of the cosmos!</p>
+    </div>
+
+    <div class="quiz-content">
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <h2>Ready to explore the cosmos?</h2>
+            <p>Challenge yourself with questions about space, astronomy, and the mysteries of the universe.</p>
+            <button id="startBtn" class="start-btn">Start Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="hidden">
+            <div class="timer-container">
+                <i class="fas fa-clock"></i>
+                <span id="timer">30</span>s
+            </div>
+
+            <div class="progress-info">
+                <span>Question <span id="currentQuestionNum">1</span>/<span id="totalQuestions">5</span></span>
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="questionText"></h3>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+
+            <div class="keyboard-hint">
+                Use keys <kbd>1</kbd> - <kbd>4</kbd> to select answers
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="hidden result-screen">
+            <h2>Quiz Complete!</h2>
+            <div class="score-container">
+                <div id="score" class="score">0%</div>
+                <div class="result-stats">
+                    <p>Correct Answers: <span id="correctAnswers">0/5</span></p>
+                    <p>Time Taken: <span id="timeTaken">0:00</span></p>
+                </div>
+            </div>
+            <button id="retryBtn" class="retry-btn">Try Again</button>
+        </div>
+    </div>
+
+    <footer class="space-footer">
+        <p>&copy; 2023 The Cosmic Chronicles. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Space and Back - Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/solarsystem.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="nav-links">
+            <a href="./home.html">Home</a>
+            <a href="./gallery.html">Gallery</a>
+            <a href="./solarsystem.html" class="active">Solar System</a>
+        </div>
+    </nav>
+
+    <div class="space-container">
+        <h1>To Space and Back</h1>
+        <p class="subtitle">Safely in one day, just select destination</p>
+
+        <div class="planets-slider">
+            <button class="nav-btn prev-btn">&lt;</button>
+            <div class="planets-wrapper">
+                <div class="planet-item" data-planet="sun">
+                    <img src="https://i.pinimg.com/736x/14/82/a3/1482a3e5964981659db1a826356ef065.jpg" alt="Sun">
+                    <span>Sun</span>
+                </div>
+                <div class="planet-item" data-planet="mercury">
+                    <img src="https://i.pinimg.com/736x/ef/b9/a7/efb9a739957fa42669e8e92dd50fb05a.jpg" alt="Mercury">
+                    <span>Mercury</span>
+                </div>
+                <div class="planet-item" data-planet="venus">
+                    <img src="https://i.pinimg.com/736x/17/8e/52/178e52d8d7ebc759be0cb46844e04dac.jpg" alt="Venus">
+                    <span>Venus</span>
+                </div>
+                <div class="planet-item" data-planet="earth">
+                    <img src="https://i.pinimg.com/736x/ba/5d/0f/ba5d0f85bcefe29f787f12e8b942680f.jpg" alt="Earth">
+                    <span>Earth</span>
+                </div>
+                <div class="planet-item" data-planet="mars">
+                    <img src="https://i.pinimg.com/736x/c9/d7/62/c9d76291e8969c9a49216015fbe837c8.jpg" alt="Mars">
+                    <span>Mars</span>
+                </div>
+                <div class="planet-item" data-planet="jupiter">
+                    <img src="https://i.pinimg.com/736x/52/a5/4e/52a54ebe127294fa87d0b5df136d7764.jpg" alt="Jupiter">
+                    <span>Jupiter</span>
+                </div>
+                <div class="planet-item" data-planet="saturn">
+                    <img src="https://i.pinimg.com/736x/34/eb/de/34ebde56640053b49d30126aeacee4c1.jpg" alt="Saturn">
+                    <span>Saturn</span>
+                </div>
+                <div class="planet-item" data-planet="uranus">
+                    <img src="https://i.pinimg.com/736x/72/dd/6e/72dd6e06fd75728eed3a77b23456c582.jpg" alt="Uranus">
+                    <span>Uranus</span>
+                </div>
+                <div class="planet-item" data-planet="neptune">
+                    <img src="https://i.pinimg.com/736x/28/41/14/284114e89a9ae8522bc5badf99d718c9.jpg" alt="Neptune">
+                    <span>Neptune</span>
+                </div>
+            </div>
+            <button class="nav-btn next-btn">&gt;</button>
+        </div>
+
+        <div class="planet-info">
+            <h2 class="planet-name">Select a Planet</h2>
+            <div class="planet-stats">
+                <div class="stat">
+                    <span>Flight Time</span>
+                    <strong class="flightTime">-</strong>
+                </div>
+                <div class="stat">
+                    <span>Distance</span>
+                    <strong class="distance">-</strong>
+                </div>
+                <div class="stat">
+                    <span>First Visit</span>
+                    <strong class="firstVisit">-</strong>
+                </div>
+            </div>
+            <button class="book-flight">Book flight →</button>
+        </div>
+    </div>
+
+    <script src="../js/solarsystem.js"></script>
+</body>
+</html>

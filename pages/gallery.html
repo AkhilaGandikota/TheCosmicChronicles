@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Gallery - The Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="logo">
+            <a href="home.html">
+                <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="#" id="logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="gallery-main">
+        <div class="gallery-header">
+            <h1>Space Gallery</h1>
+            <p>Explore and share the wonders of our universe</p>
+            <button class="upload-btn">
+                <i class="fas fa-cloud-upload-alt"></i>
+                Upload Image
+            </button>
+        </div>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="planets">Planets</button>
+            <button class="filter-btn" data-filter="nebulae">Nebulae</button>
+            <button class="filter-btn" data-filter="galaxies">Galaxies</button>
+            <button class="filter-btn" data-filter="missions">Space Missions</button>
+        </div>
+
+        <div class="gallery-grid">
+            <!-- Gallery items will be dynamically added here -->
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="modal-content">
+            <button class="close-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Share Your Space Discovery</h2>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="imageTitle">Title</label>
+                    <input type="text" id="imageTitle" class="cosmic-input" required placeholder="Name your cosmic discovery...">
+                </div>
+                <div class="form-group">
+                    <label for="imageCategory">Category</label>
+                    <select id="imageCategory" class="cosmic-input" required>
+                        <option value="planets">Planets</option>
+                        <option value="nebulae">Nebulae</option>
+                        <option value="galaxies">Galaxies</option>
+                        <option value="missions">Space Missions</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="imageDescription">Description</label>
+                    <textarea id="imageDescription" class="cosmic-input" required placeholder="Tell us about your discovery..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageFile">Image</label>
+                    <input type="file" id="imageFile" accept="image/*" required>
+                    <div class="preview-container">
+                        <img id="imagePreview" src="#" alt="Preview" style="display: none;">
+                    </div>
+                </div>
+                <button type="submit" class="cosmic-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    Share Discovery
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script src="../js/gallery.js"></script>
+</body>
+</html>

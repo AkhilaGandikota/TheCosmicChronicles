@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Library - The Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/research.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="../js/auth.js"></script>
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="logo">
+            <a href="home.html">
+                <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="#" id="logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="research-container">
+        <div class="sidebar">
+            <h3>Categories</h3>
+            <ul class="category-list">
+                <li data-category="all" class="active">All Papers</li>
+                <li data-category="astronomy">Astronomy</li>
+                <li data-category="space-exploration">Space Exploration</li>
+                <li data-category="astrophysics">Astrophysics</li>
+                <li data-category="cosmology">Cosmology</li>
+                <li data-category="others">Others</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="search-bar">
+                <input type="text" id="research-search" placeholder="Search papers...">
+                <button id="upload-btn" class="upload-btn">
+                    <i class="fas fa-upload"></i> Upload Paper
+                </button>
+            </div>
+
+            <!-- Upload Form Modal -->
+            <div id="upload-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2>Upload Research Paper</h2>
+                    <form id="paper-upload-form">
+                        <div class="form-container">
+                            <div class="form-group span-2">
+                                <label for="paper-title">Title:</label>
+                                <input type="text" id="paper-title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paper-category">Category:</label>
+                                <select id="paper-category" required>
+                                    <option value="astronomy">Astronomy</option>
+                                    <option value="space-exploration">Space Exploration</option>
+                                    <option value="astrophysics">Astrophysics</option>
+                                    <option value="cosmology">Cosmology</option>
+                                    <option value="others">Others</option>
+                                </select>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="paper-authors">Authors:</label>
+                                <input type="text" id="paper-authors" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="paper-file">PDF File:</label>
+                                <input type="file" id="paper-file" accept=".pdf" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="paper-abstract">Abstract:</label>
+                                <textarea id="paper-abstract" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Upload Paper</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="papers-grid" id="papers-container">
+                <!-- Sample Papers -->
+                <div class="paper-card">
+                    <h3>Dark Matter Distribution in Galaxy Clusters</h3>
+                    <p class="authors">By: Dr. Sarah Johnson, Dr. Michael Chen</p>
+                    <span class="category">Astrophysics</span>
+                    <p class="abstract">An analysis of dark matter distribution patterns in nearby galaxy clusters using gravitational lensing data...</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download PDF</a>
+                </div>
+
+                <div class="paper-card">
+                    <h3>Exoplanet Atmospheric Composition Study</h3>
+                    <p class="authors">By: Prof. James Wilson</p>
+                    <span class="category">Astronomy</span>
+                    <p class="abstract">Spectroscopic analysis of atmospheres in recently discovered exoplanets in the habitable zone...</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download PDF</a>
+                </div>
+
+                <div class="paper-card">
+                    <h3>Mars Colonization: Technical Challenges</h3>
+                    <p class="authors">By: Dr. Emily Parker, Dr. Robert Lee</p>
+                    <span class="category">Space Exploration</span>
+                    <p class="abstract">A comprehensive review of technical challenges facing Mars colonization efforts...</p>
+                    <a href="#" class="download-btn"><i class="fas fa-download"></i> Download PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/research.js"></script>
+</body>
+</html>

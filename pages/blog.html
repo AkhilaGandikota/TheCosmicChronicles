@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Blog - The Cosmic Chronicles</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="logo">
+            <a href="home.html">
+                <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="home.html#modules">Modules</a>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search articles...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="blog-container">
+        <div class="blog-main-heading">
+            <h1>Space Blog</h1>
+            <p>Explore the latest discoveries and missions in space exploration</p>
+            <button class="write-blog-btn">Write a Blog Post</button>
+        </div>
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Write a Blog Post</h2>
+            <form id="blogForm">
+                <input type="text" id="blogTitle" placeholder="Blog Title" required>
+                <select id="blogCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Space Missions">Space Missions</option>
+                    <option value="Discoveries">Discoveries</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Astronomy">Astronomy</option>
+                </select>
+                <input type="file" id="blogImage" accept="image/*" required>
+                <textarea id="blogContent" placeholder="Write your blog post here..." required></textarea>
+                <button type="submit" class="submit-btn">Publish Post</button>
+            </form>
+        </div>
+
+    </div>
+
+        <div class="blog-grid" id="blog-posts">
+            <!-- Blog posts will be dynamically loaded here -->
+        </div>
+    </div>
+    
+    <footer class="space-footer">
+        <p>&copy; 2023 The Cosmic Chronicles. All rights reserved.</p>
+    <script src="../js/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheCosmicChronicles - Home</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="space-nav">
+        <div class="logo">
+            <img src="https://i.pinimg.com/736x/f1/af/35/f1af3574aaa397fb7890d4183bea2c32.jpg" alt="Cosmic Chronicles Logo" class="logo-image">
+        </div>
+        <div class="nav-links">
+            <a href="#hero-section">Home</a>
+            <a href="#modules">Modules</a>
+            <div class="nav-modules">
+                <div class="modules-dropdown">
+                    <!-- Module items will be populated here -->
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search...">
+                <i class="fas fa-search search-icon"></i>
+                <div class="search-results">
+                    <!-- Search results will be populated here -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">COSMIC CHRONICLES</h1>
+            <p class="hero-subtitle">Explore the Wonders of the Universe</p>
+            <a href="#modules" class="scroll-btn">Discover More</a>
+        </div>
+    </section>
+
+    <section id="modules" class="modules-container">
+        <h2 class="section-title">Our Features</h2>
+        <div class="modules-grid">
+            <div class="module-card">
+                <i class="fas fa-images module-icon"></i>
+                <h3 class="module-title">Interactive Gallery</h3>
+                <p class="module-description">Explore stunning images of celestial bodies, space missions, and astronomical phenomena.</p>
+                <a href="./gallery.html" class="module-link">Explore Gallery</a>
+            </div>
+            
+            <div class="module-card">
+                <i class="fas fa-book-open module-icon"></i>
+                <h3 class="module-title">Research Library</h3>
+                <p class="module-description">Access scientific papers and academic resources about space exploration.</p>
+                <a href="research.html" class="module-link">Visit Library</a>
+            </div>
+
+            <div class="module-card">
+                <i class="fas fa-newspaper module-icon"></i>
+                <h3 class="module-title">Space Blog</h3>
+                <p class="module-description">Stay updated with the latest news and discoveries in space science.</p>
+                <a href="blog.html" class="module-link">Read Articles</a>
+            </div>
+
+            <div class="module-card">
+                <i class="fas fa-comments module-icon"></i>
+                <h3 class="module-title">Community Forum</h3>
+                <p class="module-description">Connect with fellow space enthusiasts and share your knowledge.</p>
+                <a href="forum.html" class="module-link">Join Discussion</a>
+            </div>
+
+            <div class="module-card">
+                <i class="fas fa-question-circle module-icon"></i>
+                <h3 class="module-title">Space Quiz</h3>
+                <p class="module-description">Test your knowledge about space with interactive quizzes.</p>
+                <a href="quiz.html" class="module-link">Take Quiz</a>
+            </div>          <!-- Update the Solar System module card link -->
+            
+            <div class="module-card">
+                 <i class="fas fa-sun module-icon"></i>
+                <h3 class="module-title">Solar System Explorer</h3>
+                <p class="module-description">Explore our cosmic neighborhood with an interactive 3D model of the Solar System.</p>
+                <a href="./solarsystem.html" class="module-link">Explore Now</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>
